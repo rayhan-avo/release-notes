@@ -285,7 +285,7 @@
     <p>// semua perubahan produk adsvisory dalam satu tempat</p>
   </div>
   <div class="header-right">
-    Diperbarui otomatis<br>30 November 2026 pukul 05.57 WIB
+    Diperbarui otomatis<br>1 Desember 2026 pukul 14.27 WIB
   </div>
 </header>
 
@@ -1515,85 +1515,6 @@ Data source: extracted_competitors[] from Karsa probe-responses endpoint (DKL-va
             <div class="detail-body">Proxy POST /api/client/domains/:karsa_domain_id/as-simulate to Karsa's ASSimulateService. Follows the existing as-compare pattern: karsaFetch direct (no cache), requireDomainAccess + can_trigger_as gate, audit log.
 
 Requested by simulasi-avo team for what-if scoring scenarios.</div>
-          </td>
-        </tr>
-        <tr class="data-row" onclick="toggleDetail('avq-astra-351')">
-          <td class="td-date">
-            <div>1 September 2026</div>
-            <div class="td-time">16.02.43</div>
-          </td>
-          <td><span class="repo-badge" style="background:#F7934F20;color:#F7934F;border-color:#F7934F40">Astra</span></td>
-          <td><span class="type-badge">🐛 Perbaikan</span></td>
-          <td class="td-title"><span class="scope">focus</span>Classic layout can delete a focus again (2.53.5)</td>
-          <td class="td-pr">
-            <a class="pr-link" href="https://github.com/Avonetiq/avq-astra/pull/351" target="_blank" onclick="event.stopPropagation()">#351</a>
-            <span class="expand-chevron" id="chev-avq-astra-351">▾</span>
-          </td>
-        </tr>
-        <tr class="detail-row hidden" id="detail-avq-astra-351">
-          <td colspan="5" class="detail-cell">
-            <div class="detail-body">Karsa's focus delete is archive-first — POST /focuses/:id/delete answers 409 `not_archived` unless the row is already archived. The workspace satisfies that by construction, since Delete only exists inside the archive group. The classic layout (Visibility V1-V3) puts Delete on an active focus and has no archive UI at all, so every delete there failed with a generic &quot;Failed to delete focus&quot;.
-
-useDeleteFocusLegacy archives on the user's behalf and then deletes, reaching the same end state the workspace reaches in two user actions. The workspace flow is untouched: useDeleteFocus and useFocusLifecycle still require an explicit archive first.
-
-Deliberately not the permissive DELETE verb, even though it is one request: against a Karsa build older than the soft-delete work that verb still runs the old hard cascade, which deletes avq_focus_vs and avq_pb_prompts rows out of completed, frozen snapshots — measurement history that cannot be recomputed, erased with no error. Archive-then-delete 404s against such a build instead.
-
-Optimism moves to the `active` query key, which is what the classic lists render from, and rolls back only when the archive step itself failed: once the focus is archived it really has left the list, so restoring the row would show a focus the server no longer measures. A delete that fails after a successful archive now says so rather than claiming the delete failed outright.
-
-Also corrects the Prompt Book delete dialog, which promised it would &quot;permanently delete all prompts, build history, and measurement data&quot; over a soft delete that keeps all three, and was the last hardcoded-English dialog in that card. Translated across all six UI locales.</div>
-          </td>
-        </tr>
-        <tr class="data-row" onclick="toggleDetail('avq-sutra-297')">
-          <td class="td-date">
-            <div>1 September 2026</div>
-            <div class="td-time">15.57.49</div>
-          </td>
-          <td><span class="repo-badge" style="background:#4FF7A020;color:#4FF7A0;border-color:#4FF7A040">Sutra</span></td>
-          <td><span class="type-badge">🐛 Perbaikan</span></td>
-          <td class="td-title"><span class="scope">focuses</span>Port archive + soft delete + OPS restore to the release…</td>
-          <td class="td-pr">
-            <a class="pr-link" href="https://github.com/Avonetiq/avq-sutra/pull/297" target="_blank" onclick="event.stopPropagation()">#297</a>
-            <span class="expand-chevron" id="chev-avq-sutra-297">▾</span>
-          </td>
-        </tr>
-        <tr class="detail-row hidden" id="detail-avq-sutra-297">
-          <td colspan="5" class="detail-cell">
-            <div class="detail-body">… line (1.92.3)
-
-Cherry-pick of 0f53634 from main, which never reached this line. Without it POST /api/client/domains/:id/focuses/:focusId/delete does not exist here, so every focus delete from Astra answers 404 — the workspace archive-then-delete flow and the classic layout alike.
-
-Carries the archive-first delete route, the first-class archive route, and the OPS restore routes in src/routes/ops/focuses.ts. Karsa's 409 is reshaped into `not_archived` rather than left to surface as a 500: an undeclared status trips Fastify response serialization.
-
-Conflicts resolved:
-- src/routes/client/focuses.ts — both sides additive and unrelated (this line's discoveryDataSchema, the commit's openapi/schemas imports). Both kept.
-- package.json — this line is ahead of main's numbering (1.92.2 vs 0.56.0), so the release version wins and takes a PATCH bump.
-- CHANGELOG.md — the incoming side targets main's 0.x structure. This line's content is preserved and a 1.92.3 entry describes the port.
-
-Requires Karsa's soft-delete work (migration 380 + POST /api/focuses/:id/delete) on the same line. Deploying this ahead of Karsa turns a Sutra 404 into a Karsa 404.</div>
-          </td>
-        </tr>
-        <tr class="data-row" onclick="toggleDetail('avq-shastra-114')">
-          <td class="td-date">
-            <div>1 September 2026</div>
-            <div class="td-time">15.47.49</div>
-          </td>
-          <td><span class="repo-badge" style="background:#7C4FF720;color:#7C4FF7;border-color:#7C4FF740">Shastra</span></td>
-          <td><span class="type-badge">🐛 Perbaikan</span></td>
-          <td class="td-title"><span class="scope">job-inspector</span>Stop false-positive errors on VS probe progress l…</td>
-          <td class="td-pr">
-            <a class="pr-link" href="https://github.com/Avonetiq/avq-shastra/pull/114" target="_blank" onclick="event.stopPropagation()">#114</a>
-            <span class="expand-chevron" id="chev-avq-shastra-114">▾</span>
-          </td>
-        </tr>
-        <tr class="detail-row hidden" id="detail-avq-shastra-114">
-          <td colspan="5" class="detail-cell">
-            <div class="detail-body">…ines
-
-The inferLevelFromMessage() classifier was marking every VS probe progress line (e.g. &quot;OK 25 FAIL 0 SKIP 0&quot;) as warn/error because it matched keywords &quot;SKIP&quot; and &quot;FAIL&quot; without checking their counts.
-
-Two fixes:
-1. Early-return parser for &quot;OK N FAIL N SKIP N&quot; format — reads actual counts instead of keyword-matching (also prevents &quot;OK 2 FAIL 0&quot; being read as &quot;2 fail&quot; due to adjacent number from OK count).
-2. Added hasNoSkipPhrase guard so &quot;SKIP 0&quot; / &quot;0 skip&quot; doesn't trigger warn.</div>
           </td>
         </tr></tbody>
         </table>
