@@ -1626,51 +1626,5 @@
         "message": "chore(vs): remove sVS and the social account registry (1.98.0)"
       }
     ]
-  },
-  {
-    "repo": "Sutra",
-    "repoSlug": "avq-sutra",
-    "prNumber": 308,
-    "prUrl": "https://github.com/Avonetiq/avq-sutra/pull/308",
-    "title": "Allow updating voucher credits_granted and max_redemptions via P…",
-    "type": "fix",
-    "typeLabel": "🐛 Perbaikan",
-    "scope": null,
-    "author": "davidsurosegoro",
-    "mergedAt": "2026-09-10T08:18:23Z",
-    "mergedAtDate": "10 September 2026",
-    "mergedAtTime": "15.18.23",
-    "body": "…ATCH\r\n\r\nExtend UpdateVoucherSchema and repository update() to accept credits_granted and max_redemptions fields, enabling OPS to edit vouchers from Artha without direct DB access.",
-    "commits": [
-      {
-        "sha": "57cebe3",
-        "message": "fix: allow updating voucher credits_granted and max_redemptions via PATCH"
-      }
-    ]
-  },
-  {
-    "repo": "Artha",
-    "repoSlug": "avq-artha",
-    "prNumber": 205,
-    "prUrl": "https://github.com/Avonetiq/avq-artha/pull/205",
-    "title": "Fix/ops UI improvements from release",
-    "type": "update",
-    "typeLabel": "📦 Update",
-    "scope": null,
-    "author": "optimize-avo",
-    "mergedAt": "2026-09-10T08:17:09Z",
-    "mergedAtDate": "10 September 2026",
-    "mergedAtTime": "15.17.09",
-    "body": "",
-    "commits": [
-      {
-        "sha": "37e7bb7",
-        "message": "fix: OPS UI improvements — tier search, wallet deduct, config layout, voucher edit"
-      },
-      {
-        "sha": "88b3556",
-        "message": "fix: pricing configuration full-width 2-col grid layout"
-      }
-    ]
   }
 ]
